@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Edutech - LMS</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}"/>
+</head>
+<body>
+<header>
+    <a th:href="@{/}" class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="29" height="29" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round" class="lucide lucide-graduation-cap h-6 w-6">
+            <path
+                    d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/>
+            <path d="M22 10v6"/>
+            <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>
+        </svg>
+        <span>Edutech</span>
+    </a>
+    <nav>
+        <a th:href="@{/login/login.html}" class="btn-outline">Đăng Nhập</a>
+        <a th:href="@{/register/register.html}" class="btn">Đăng Ký</a>
+    </nav>
+
+    <!-- Avatar Dropdown -->
+    <div class="user-icon" id="userAvatar" th:if="${user != null}" onclick="toggleUserMenu()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round" class="lucide lucide-user">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+        </svg>
+
+        <div class="user-dropdown" id="userDropdown" style="display: none">
+            <strong th:text="${user.name}">Người dùng</strong>
+            <p th:text="${user.email}">email@example.com</p>
+            <p class="role" th:text="${user.role}">ROLE</p>
+            <button th:onclick="'window.location.href=\'/logout\''">Đăng xuất</button>
+        </div>
+    </div>
+</header>
+
+<main class="home">
+    <h1>Chào mừng tới Edutech</h1>
+    <p>Hệ thống quản lý học tập toàn diện dành cho học sinh và giáo viên</p>
+    <div class="buttons">
+        <a th:href="@{/login}" class="btn">Bắt Đầu</a>
+        <a th:href="@{/register}" class="btn-outline">Đăng Ký</a>
+    </div>
+
+    <h1 class="feature-title">Về Chúng Tôi</h1>
+    <section class="features">
+        <div class="card feature-card">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"
+                 viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open">
+                <path d="M12 7v14"/>
+                <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+            </svg>
+            <h2>Sứ mệnh</h2>
+            <p>Chúng tôi giúp mang lại môi trường học tập hiệu quả, linh hoạt và dễ tiếp cận.</p>
+        </div>
+        <div class="card feature-card">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"
+                 viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <h2>Hướng phát triển dài hạn</h2>
+            <p>Trở thành nơi mọi người có thể học tập và chia sẻ tri thức không giới hạn.</p>
+        </div>
+        <div class="card feature-card">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"
+                 viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-award">
+                <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/>
+                <circle cx="12" cy="8" r="6"/>
+            </svg>
+            <h2>Chấm điểm & Bài tập</h2>
+            <p>Nộp bài, chấm điểm và theo dõi tiến trình học tập.</p>
+        </div>
+    </section>
+
+    <section class="highlighted-courses">
+        <h1>Khóa học nổi bật</h1>
+        <div class="course-list">
+            <div class="course-card">
+                <h3>Lập trình Web cơ bản</h3>
+                <p>HTML, CSS, và JavaScript cho người mới bắt đầu</p>
+            </div>
+            <div class="course-card">
+                <h3>Python cho người mới</h3>
+                <p>Khám phá lập trình Python với các ví dụ thực tế</p>
+            </div>
+            <div class="course-card">
+                <h3>Kỹ năng mềm trong học tập</h3>
+                <p>Rèn luyện tư duy phản biện, giao tiếp và teamwork</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <h2>Liên hệ</h2>
+        <p>Nếu bạn có thắc mắc hoặc cần hỗ trợ, vui lòng liên hệ với chúng tôi:</p>
+        <p>Email: support@wantech.com | SĐT: +84 393 095 515</p>
+        <form class="contact-form" th:action="@{/contact}" method="post">
+            <input type="text" name="name" placeholder="Họ tên" required/>
+            <input type="email" name="email" placeholder="Email" required/>
+            <textarea name="message" placeholder="Nội dung tin nhắn" rows="5" required></textarea>
+            <button type="submit" class="btn">Gửi</button>
+        </form>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 Edutech. All rights reserved.</p>
+</footer>
+
+<script th:src="@{/js/home.js}"></script>
+</body>
+</html>
